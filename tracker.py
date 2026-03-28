@@ -145,6 +145,37 @@ def generate_linkedin_links(queries):
     return links
 
 
+def generate_seek_links(queries, locations):
+    """Generate Seek Australia job search URLs for each query+location combo."""
+    links = []
+    for q in queries:
+        for loc in locations:
+            query_slug = q.lower().replace(" ", "-")
+            loc_slug = loc.lower().replace(" ", "-")
+            url = (
+                f"https://www.seek.com.au/{query_slug}-jobs"
+                f"/in-{loc_slug}"
+                f"?dateRange=30&sortMode=ListedDate"
+            )
+            links.append({"query": q, "location": loc, "url": url})
+    return links
+
+
+def generate_indeed_links(queries, locations):
+    """Generate Indeed Australia job search URLs for each query+location combo."""
+    links = []
+    for q in queries:
+        for loc in locations:
+            url = (
+                f"https://au.indeed.com/jobs"
+                f"?q={quote_plus(q)}"
+                f"&l={quote_plus(loc)}"
+                f"&fromage=30&sort=date"
+            )
+            links.append({"query": q, "location": loc, "url": url})
+    return links
+
+
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
