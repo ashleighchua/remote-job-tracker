@@ -18,5 +18,36 @@
     "intern"
   ],
   "min_salary_usd": 50000,
-  "output_dir": "/Users/ashleighchua/projects/job-tracker/reports"
+  "output_dir": "/Users/ashleighchua/projects/job-tracker/reports",
+  "ski_profile": {
+    "search_queries": [
+      "ski resort staff",
+      "lift operator",
+      "ski patrol",
+      "snow sports instructor",
+      "resort retail",
+      "resort food beverage",
+      "alpine resort",
+      "ski hire technician",
+      "guest services resort",
+      "mountain operations",
+      "alpine resort hospitality",
+      "resort activities coordinator"
+    ],
+    "locations": ["Mount Buller", "Falls Creek", "Mount Hotham"],
+    "exclude_keywords": ["housekeeping", "cleaner", "cleaning", "housekeeper"],
+    "flag_keywords": [
+      "food handling",
+      "food safety certificate",
+      "RSA",
+      "food handler cert",
+      "food handler"
+    ],
+    "resort_career_pages": [
+      {"name": "Mt Buller", "url": "https://www.mtbuller.com.au/Winter/about/employment"},
+      {"name": "Falls Creek", "url": "https://www.fallscreek.com.au/about/employment"},
+      {"name": "Mt Hotham", "url": "https://www.mthotham.com.au/about/employment"}
+    ],
+    "output_dir": "/Users/ashleighchua/projects/job-tracker/reports/ski"
+  }
 }
