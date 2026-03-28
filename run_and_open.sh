@@ -1,9 +1,14 @@
 #!/bin/bash
-# Run the job tracker and open the report
-cd /Users/ashleighchua/projects/job-tracker
-/usr/bin/python3 tracker.py >> /Users/ashleighchua/projects/job-tracker/tracker.log 2>&1
-# Open the latest report
-latest=$(ls -t reports/jobs_*.html 2>/dev/null | head -1)
-if [ -n "$latest" ]; then
-    open "$latest"
+PROFILE="${1:-remote}"
+cd "$(dirname "$0")"
+python3 tracker.py --profile "$PROFILE"
+
+if [ "$PROFILE" = "ski" ]; then
+    REPORT=$(ls -t reports/ski/ski_jobs_*.html 2>/dev/null | head -1)
+else
+    REPORT=$(ls -t reports/jobs_*.html 2>/dev/null | head -1)
+fi
+
+if [ -n "$REPORT" ]; then
+    open "$REPORT"
 fi
