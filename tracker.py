@@ -483,6 +483,137 @@ updateUI();
     return filepath
 
 
+def generate_ski_report(seek_links, indeed_links, resort_pages, output_dir):
+    today = datetime.now().strftime("%Y-%m-%d")
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    filepath = output_dir / f"ski_jobs_{today}.html"
+
+    total_links = len(seek_links) + len(indeed_links)
+
+    # Build resort cards
+    resort_cards = ""
+    for r in resort_pages:
+        resort_cards += f"""
+        <a href="{r['url']}" target="_blank" class="resort-card">
+            <div class="resort-name">{r['name']}</div>
+            <div class="resort-sub">View job listings →</div>
+        </a>"""
+
+    def build_link_rows(links, flag_keywords):
+        rows = ""
+        for lnk in links:
+            query_lower = lnk["query"].lower()
+            needs_flag = any(kw.lower() in query_lower for kw in flag_keywords)
+            flag_badge = ' <span class="cert-badge">⚠️ cert may be required</span>' if needs_flag else ""
+            rows += f"""
+        <tr>
+            <td><a href="{lnk['url']}" target="_blank">{lnk['query']}</a>{flag_badge}</td>
+            <td>{lnk['location']}</td>
+        </tr>"""
+        return rows
+
+    flag_keywords = ["food handling", "food safety certificate", "rsa", "food handler cert", "food handler", "food beverage", "food & beverage"]
+    seek_rows = build_link_rows(seek_links, flag_keywords)
+    indeed_rows = build_link_rows(indeed_links, flag_keywords)
+
+    html = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ski Resort Jobs — {today}</title>
+<style>
+  * {{ margin: 0; padding: 0; box-sizing: border-box; }}
+  body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+         background: #f0f4f8; color: #1d1d1f; padding: 2rem; }}
+  h1 {{ font-size: 1.8rem; margin-bottom: 0.3rem; }}
+  .subtitle {{ color: #86868b; margin-bottom: 2rem; }}
+  .stats {{ display: flex; gap: 1.5rem; margin-bottom: 2rem; flex-wrap: wrap; }}
+  .stat {{ background: white; border-radius: 12px; padding: 1rem 1.5rem;
+           box-shadow: 0 1px 3px rgba(0,0,0,0.08); }}
+  .stat-num {{ font-size: 1.6rem; font-weight: 700; color: #1a6fd4; }}
+  .stat-label {{ font-size: 0.85rem; color: #86868b; }}
+  .section {{ background: white; border-radius: 12px; padding: 1.5rem;
+              box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 1.5rem; }}
+  .section h2 {{ font-size: 1.15rem; margin-bottom: 0.4rem; }}
+  .section-sub {{ color: #86868b; font-size: 0.85rem; margin-bottom: 1rem; }}
+  .resort-grid {{ display: flex; gap: 1rem; flex-wrap: wrap; }}
+  .resort-card {{ display: block; background: #f0f6ff; border: 1.5px solid #c7dcff;
+                  border-radius: 10px; padding: 1rem 1.4rem; text-decoration: none;
+                  color: #1d1d1f; transition: background 0.15s; min-width: 160px; }}
+  .resort-card:hover {{ background: #ddeeff; }}
+  .resort-name {{ font-weight: 700; font-size: 1rem; color: #1a6fd4; }}
+  .resort-sub {{ font-size: 0.8rem; color: #86868b; margin-top: 0.3rem; }}
+  table {{ width: 100%; border-collapse: collapse; margin-top: 0.5rem; }}
+  th {{ text-align: left; padding: 0.7rem 1rem; background: #1a6fd4; color: white;
+       font-size: 0.85rem; font-weight: 600; }}
+  td {{ padding: 0.65rem 1rem; border-bottom: 1px solid #f0f0f0; font-size: 0.9rem; }}
+  tr:hover td {{ background: #f5f8ff; }}
+  a {{ color: #1a6fd4; text-decoration: none; }}
+  a:hover {{ text-decoration: underline; }}
+  .cert-badge {{ background: #fff3cd; color: #856404; border: 1px solid #ffc107;
+                 padding: 2px 8px; border-radius: 6px; font-size: 0.78rem;
+                 font-weight: 500; margin-left: 6px; white-space: nowrap; }}
+  details summary {{ cursor: pointer; font-size: 0.9rem; color: #86868b;
+                     padding: 0.5rem 0; user-select: none; }}
+  details summary:hover {{ color: #1a6fd4; }}
+  .tip {{ background: #e8f5e9; border-left: 3px solid #4caf50; padding: 0.8rem 1rem;
+          border-radius: 0 8px 8px 0; font-size: 0.85rem; color: #2e7d32;
+          margin-bottom: 1.5rem; }}
+</style>
+</head>
+<body>
+<h1>Ski Resort Jobs — Victorian Alps</h1>
+<p class="subtitle">{today} · 2026 Winter Season (Jun–Sep)</p>
+
+<div class="tip">
+  💡 <strong>Pro tip:</strong> Check resort career pages first — Mt Buller, Falls Creek, and Mt Hotham post seasonal roles directly before they hit job boards. Apply early, season hiring ramps up from April.
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">3</div><div class="stat-label">Resorts covered</div></div>
+  <div class="stat"><div class="stat-num">{len(seek_links)}</div><div class="stat-label">Seek searches</div></div>
+  <div class="stat"><div class="stat-num">{len(indeed_links)}</div><div class="stat-label">Indeed searches</div></div>
+  <div class="stat"><div class="stat-num">{total_links}</div><div class="stat-label">Total search links</div></div>
+</div>
+
+<div class="section">
+  <h2>Resort Career Pages</h2>
+  <p class="section-sub">Highest priority — apply directly. Seasonal roles often posted here first.</p>
+  <div class="resort-grid">
+    {resort_cards}
+  </div>
+</div>
+
+<div class="section">
+  <h2>Seek Australia Searches</h2>
+  <p class="section-sub">Filtered to Victorian Alps, last 30 days, sorted by date. Click to open.</p>
+  <table>
+    <thead><tr><th>Role / Query</th><th>Location</th></tr></thead>
+    <tbody>{seek_rows}</tbody>
+  </table>
+</div>
+
+<div class="section">
+  <details>
+    <summary><strong>Indeed Australia Searches</strong> — click to expand</summary>
+    <br>
+    <p class="section-sub">Backup source. Same queries, sorted by date.</p>
+    <table>
+      <thead><tr><th>Role / Query</th><th>Location</th></tr></thead>
+      <tbody>{indeed_rows}</tbody>
+    </table>
+  </details>
+</div>
+
+</body>
+</html>"""
+
+    with open(filepath, "w") as f:
+        f.write(html)
+    return filepath
+
+
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
