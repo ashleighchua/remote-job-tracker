@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Report — 2026-03-19</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+         background: #f5f5f7; color: #1d1d1f; padding: 2rem; }
+  h1 { font-size: 1.8rem; margin-bottom: 0.3rem; }
+  .subtitle { color: #86868b; margin-bottom: 2rem; }
+  .stats { display: flex; gap: 1.5rem; margin-bottom: 2rem; }
+  .stat { background: white; border-radius: 12px; padding: 1rem 1.5rem;
+           box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .stat-num { font-size: 1.6rem; font-weight: 700; color: #0071e3; }
+  .stat-label { font-size: 0.85rem; color: #86868b; }
+  table { width: 100%; border-collapse: collapse; background: white;
+           border-radius: 12px; overflow: hidden;
+           box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  th { background: #0071e3; color: white; text-align: left;
+       padding: 0.8rem 1rem; font-weight: 600; font-size: 0.85rem; }
+  td { padding: 0.75rem 1rem; border-bottom: 1px solid #f0f0f0;
+       font-size: 0.9rem; vertical-align: top; }
+  tr:hover { background: #f5f8ff; }
+  a { color: #0071e3; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .source-badge { background: #e8f0fe; color: #0071e3; padding: 2px 8px;
+                   border-radius: 6px; font-size: 0.8rem; font-weight: 500; }
+  .tags { font-size: 0.8rem; color: #86868b; max-width: 180px; }
+  .dismiss-btn { background: #f0f0f0; border: 1px solid #d0d0d0; color: #666;
+                  padding: 4px 12px; border-radius: 6px; font-size: 0.8rem;
+                  cursor: pointer; white-space: nowrap; }
+  .dismiss-btn:hover { background: #e0e0e0; }
+  tr.dismissed { opacity: 0.35; }
+  tr.dismissed .dismiss-btn { background: #e8f5e9; color: #388e3c; border-color: #a5d6a7; }
+  .controls { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.2rem; }
+  .toggle-btn { background: white; border: 1px solid #d0d0d0; padding: 6px 16px;
+                 border-radius: 8px; font-size: 0.85rem; cursor: pointer; }
+  .toggle-btn:hover { background: #f5f5f5; }
+  .dismissed-count { font-size: 0.85rem; color: #86868b; }
+  .linkedin-section { margin-top: 2rem; background: white; border-radius: 12px;
+                       padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .linkedin-section h2 { font-size: 1.2rem; margin-bottom: 1rem; }
+  .linkedin-section ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .linkedin-section li a { display: inline-block; background: #0a66c2; color: white;
+                            padding: 6px 14px; border-radius: 8px; font-size: 0.85rem; }
+  .linkedin-section li a:hover { background: #004182; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>Daily Remote Job Report</h1>
+<p class="subtitle">2026-03-19 &middot; Tailored for Ashleigh</p>
+
+<div class="controls">
+  <button class="toggle-btn" id="toggleDismissed" onclick="toggleDismissed()">Show reviewed</button>
+  <span class="dismissed-count" id="dismissedCount"></span>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">41</div><div class="stat-label">Jobs found</div></div>
+  <div class="stat"><div class="stat-num">2</div><div class="stat-label">Sources</div></div>
+  <div class="stat"><div class="stat-num">9</div><div class="stat-label">With salary info</div></div>
+</div>
+
+<table>
+<thead>
+<tr><th>Title</th><th>Company</th><th>Location</th><th>Salary</th><th>Source</th><th>Tags</th><th></th></tr>
+</thead>
+<tbody>
+
+        <tr data-jid="569d0c3082fc260f2c436f9c1acce42a">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/wolt-english/sales-team-lead-retail-expansion-munich-480525" target="_blank">Sales Team Lead - Retail Expansion (m/w/d)</a></td>
+            <td>Wolt - English</td>
+            <td>Munich, Bavaria, Germany</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">—</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="1096bc1c0e7f461c8d8342e3690e9ac8">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/wolt-english/post-onboarding-success-specialist-fixed-term-contract-cologne-458984" target="_blank">Post-Onboarding Success Specialist (Fixed-Term Contract)</a></td>
+            <td>Wolt - English</td>
+            <td>Cologne, North Rhine-Westphalia, Germany</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">—</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="d332e90aa9f9b3d04981c70483db3af1">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/wolt-english/operations-analyst-pricing-efficiency-berlin-46275" target="_blank">Operations Analyst - Pricing & Efficiency</a></td>
+            <td>Wolt - English</td>
+            <td>Berlin, Berlin, Germany</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">—</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="5920dad12445971e1e346883288c8f07">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/paymentology/remote-cloud-engineer-berlin-378252" target="_blank">Cloud Engineer</a></td>
+            <td>Paymentology</td>
+            <td>Berlin</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Remote</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="608494b9ee19d881006982755bfe10f0">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/allot/remote-secaas-sales-director-germany-berlin-427233" target="_blank">SECaaS Sales Director - Germany</a></td>
+            <td>Allot</td>
+            <td>Berlin</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Remote</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="2d894fd6aa372949e1f92377572cbb39">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/geoedge/remote-sales-executive-dach-hamburg-427314" target="_blank">Sales Executive - DACH</a></td>
+            <td>GeoEdge</td>
+            <td>Hamburg</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Remote</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="2443e0fce2f946cacc57907aaf47d5d0">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/flix/kotlin-engineer-munchen-349832" target="_blank">Kotlin Engineer (m/f/d)</a></td>
+            <td>Flix</td>
+            <td>München, Bayern, Germany</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">—</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="00013e0d5752a5be5a0eb97d6aae0609">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/noah-labs/clinical-trial-operations-manager-digital-cardiology-and-heart-failure-berlin-240615" target="_blank">Clinical Trial Operations Manager - Digital Cardiology and Heart Failure</a></td>
+            <td>Noah Labs</td>
+            <td>Berlin</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Management, Team Leader</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="f63cb0f3e33cc4419dd1375eb42812cb">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/sqanit-gmbh/senior-javascript-developer-munich-490632" target="_blank">Senior Javascript Developer (f/m/d)</a></td>
+            <td>sqanit GmbH</td>
+            <td>Munich</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Software Development</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="9a684824a09b4d89ea4bfa0a42d8d48e">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/incycling-gmbh/software-engineer-java-berlin-241967" target="_blank">Software Engineer Java (w/m/d)</a></td>
+            <td>InCycling GmbH</td>
+            <td>Berlin</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Software Development</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="dd724b5533a8ce9ae7870750ea0e37a9">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/techbiz-global-gmbh/senior-golang-developer-us-time-zone-frankfurt-70163" target="_blank">Senior Golang Developer (US time zone)</a></td>
+            <td>TechBiz Global GmbH</td>
+            <td>Frankfurt</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Engineering, bachelor's degree</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="56a03a115b939d540366550202f5c155">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/acemateai/mobile-app-developer-react-native-berlin-86876" target="_blank">Mobile App Developer (React Native)</a></td>
+            <td>acemate.ai</td>
+            <td>Berlin</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Software Development</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="bceed5328efb34f591d09fb93da9c347">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/acemateai/senior-software-engineer-developer-berlin-463661" target="_blank">Senior Software Engineer / Developer</a></td>
+            <td>acemate.ai</td>
+            <td>Berlin</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Software Development</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="4c2c4e5a9328392abdea5d788f53de97">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/acemateai/senior-backend-engineer-developer-berlin-379104" target="_blank">Senior Backend Engineer / Developer</a></td>
+            <td>acemate.ai</td>
+            <td>Berlin</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Software Development</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="f5dbe6e085f1bd24004269609e1fe2f6">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/acemateai/full-stack-developer-working-student-berlin-428761" target="_blank">Full-Stack Developer (Working Student)</a></td>
+            <td>acemate.ai</td>
+            <td>Berlin</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Software Development</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="c3202a259d28bd9fce7cb9806f768fa2">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/acemateai/product-growth-engineer-working-student-berlin-445423" target="_blank">Product / Growth Engineer (Working Student)</a></td>
+            <td>acemate.ai</td>
+            <td>Berlin</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Software Development</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="9b6227198729b56ab64530c274a3033e">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/good-hood-gmbh-nebenande/mid-level-front-end-engineer-adtech-focus-berlin-203421" target="_blank">Mid-Level Front End Engineer [AdTech focus] (f/m/d)</a></td>
+            <td>Good Hood GmbH / nebenan.de</td>
+            <td>Berlin</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Software Development</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="752d869e1c4e7eaedc6eeff03476607f">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/mirakl/rvp-sales-emea-mirakl-ads-munich-176365" target="_blank">RVP Sales EMEA - Mirakl Ads</a></td>
+            <td>Mirakl</td>
+            <td>Munich, Bavaria, Germany</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">—</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="e746e515c495b62311f7b9d02c3d2928">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/flix/fpa-data-analyst-munich-458558" target="_blank">FP&A Data Analyst (m/f/d)</a></td>
+            <td>Flix</td>
+            <td>Munich, Bavaria, Germany</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">—</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="1b833a8b89ad63af13935dd49c86c0b2">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/tekkr/junior-consultant-berlin-358041" target="_blank">Junior Consultant (F/M/X)</a></td>
+            <td>Tekkr</td>
+            <td>Berlin</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Business Consulting</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="9f73d0434ddeba29b3ad8272f1696afb">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/wavestone-germany-ag/infrastructure-project-manager-refnr-46369-munich-82442" target="_blank">Infrastructure Project Manager (m/f/d) (Ref.Nr.: 46369)</a></td>
+            <td>Wavestone Germany AG</td>
+            <td>Munich</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Remote, IT</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="ed6be4dcd523602aca6ea498ed9c53af">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/holepunch/product-manager-100-remote-worldwide-germany-35741" target="_blank">Product Manager (100% Remote, Worldwide)</a></td>
+            <td>Holepunch</td>
+            <td>Germany</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Internet and software, bachelor's degree</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="79a3bd2d32327ebd4bb5e61dff803f34">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/matera-gmbh/teamleitung-buchhaltung-wachstumsphase-berlin-89364" target="_blank">Teamleitung Buchhaltung | Wachstumsphase</a></td>
+            <td>Matera GmbH</td>
+            <td>Berlin</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Accounts Receivable</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="2be200ac6f1c5b78fff2f0686ef955b6">
+            <td><a href="https://himalayas.app/companies/stensul/jobs/senior-security-engineer" target="_blank">Senior Security Engineer</a></td>
+            <td>Stensul</td>
+            <td>Argentina</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Engineering, Senior-Security-Engineer, Senior-Cybersecurity-Engineer, Senior-Principal-Security-Engineer, Senior-Security-Engineering-Manager</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="e3031830aa1101183e63a4ae39a5f449">
+            <td><a href="https://himalayas.app/companies/allstate-plumbing/jobs/software-engineer-apprentice" target="_blank">Software Engineer Apprentice</a></td>
+            <td>allstate-plumbing</td>
+            <td>United States</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Software-Engineering, Machine-Learning-Engineering, Data-Science, Artificial-Intelligence, Apprenticeship</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="7a9914be8f7be98121ff4a4849dfd5f8">
+            <td><a href="https://himalayas.app/companies/valsoft-corporation/jobs/sales-development-representative-sdr-hospitality-industry" target="_blank">Sales Development Representative (SDR) - Hospitality Industry</a></td>
+            <td>Valsoft Corporation</td>
+            <td>Canada</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Sales-Development-Representative, Business-Development, SaaS-Sales, Hospitality-Sales, Inside-Sales</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="eaf31b7c63305eeb62b12c7eaaafcee2">
+            <td><a href="https://himalayas.app/companies/pavago/jobs/corporate-finance-manager-4225043367" target="_blank">Corporate Finance Manager.</a></td>
+            <td>Pavago</td>
+            <td>India</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Corporate-Finance, FP&A, Financial-Planning-Analysis, Finance-Manager, Strategic-Finance</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="ff04701454a7c1f65bf96f741bd46ea3">
+            <td><a href="https://himalayas.app/companies/coopercompanies/jobs/area-sales-manager-indore" target="_blank">Area Sales Manager - Indore</a></td>
+            <td>CooperCompanies</td>
+            <td>India</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Area-Sales-Manager, Area-Sales-Manager---Dermatology</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="352aacb9269ae525889e13588f7d3930">
+            <td><a href="https://himalayas.app/companies/fleet-data-centers/jobs/director-generation-operations-1736815915" target="_blank">Director, Generation Operations</a></td>
+            <td>Fleet Data Centers</td>
+            <td>United States</td>
+            <td>$205,000 - $245,000</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Data-Center-Operations, Power-Generation, Generation-Operations, Critical-Facilities-Management, Operations-Management</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="57a765b433f790f7a6a5074d94d111a0">
+            <td><a href="https://himalayas.app/companies/pavago/jobs/customer-service-dispatch-coordinator-hvac-trades-6001615512" target="_blank">Customer Service & Dispatch Coordinator - (HVAC & Trades)</a></td>
+            <td>Pavago</td>
+            <td>Mexico</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Customer-Service, Dispatch, Service-Coordinator, Field-Service-Coordinator, HVAC-Dispatcher</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="8d2de353d9f26ddd13e73181516548db">
+            <td><a href="https://himalayas.app/companies/mister-car-wash/jobs/dayforce-systems-analyst" target="_blank">Dayforce Systems Analyst</a></td>
+            <td>Mister Car Wash</td>
+            <td>United States</td>
+            <td>$70,000 - $90,000</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">HRIS, Human-Resources, HR-Systems-Analyst, System-Administration, Data-Analysis</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="362b1132b1e10e0601daae2eac4062a6">
+            <td><a href="https://himalayas.app/companies/compass-group/jobs/client-service-manager-remote-souteast-region-charlotte-nc-us-na" target="_blank">CLIENT SERVICE MANAGER- REMOTE- SOUTEAST REGION (CHARLOTTE, NC, US, NA)</a></td>
+            <td>Compass Group</td>
+            <td>United States</td>
+            <td>$70,000 - $75,000</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Client-service-management, Account-Management, Customer-Success, Restaurant-Partnership-Management, Business-Development</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="054a0f3284eaefead8596ad4068ea3d3">
+            <td><a href="https://himalayas.app/companies/mks-instruments/jobs/director-of-global-logistics" target="_blank">Director of Global Logistics</a></td>
+            <td>MKS Instruments</td>
+            <td>United States</td>
+            <td>$168,300 - $280,500</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Logistics-Management, Supply-Chain-Management, Director-Of-Logistics, Global-Logistics, Transportation-Management</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="dbe631c50e1e98ede9d0de5adab0f095">
+            <td><a href="https://himalayas.app/companies/ecosulis/jobs/bng-sales-innovation-lead" target="_blank">BNG Sales & Innovation Lead</a></td>
+            <td>Ecosulis</td>
+            <td>United Kingdom</td>
+            <td>$45,000 - $50,000</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Sales-&-Management, Business-Development, Ecology, Environmental-Consulting, Nature-Based-Solutions</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="e21d7345960231b897c8b2b432a23ea1">
+            <td><a href="https://himalayas.app/companies/whizz/jobs/virtual-customer-service-representative-remote-1313467083" target="_blank">Virtual Customer Service Representative / Remote</a></td>
+            <td>Whizz</td>
+            <td>Algeria</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Customer-Service, Remote-Customer-Service, Sales-Support, Call-Center, Virtual-Assistance</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="62bc7442628009fdf65fa8ccab9bf609">
+            <td><a href="https://himalayas.app/companies/syniti/jobs/principal-engineer-infrastructure-remote-us-9277651674" target="_blank">Principal Engineer, Infrastructure (Remote, US)</a></td>
+            <td>Syniti</td>
+            <td>United States</td>
+            <td>$120,000 - $185,000</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Infrastructure-Engineering, Cloud-Infrastructure, DevOps, SAP, Principal-Engineer</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="4ba1cddbfa8dd6aeaa92d2dd2bbeb7a5">
+            <td><a href="https://himalayas.app/companies/cayuse-holdings/jobs/translator-slovak" target="_blank">Translator - Slovak</a></td>
+            <td>Cayuse Holdings</td>
+            <td>United States</td>
+            <td>$124,800 - $166,400</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Translation, Language-Services, Slovak-Interpreter, Localization, Interpreters</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="6deaeb74115c72e0624db0fe0dababb0">
+            <td><a href="https://himalayas.app/companies/sourcefit/jobs/supplier-success-specialist" target="_blank">Supplier Success Specialist</a></td>
+            <td>Sourcefit</td>
+            <td>Philippines</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Customer-Support, Supplier-Support, Customer-Service, Supplier-Management, Client-Services</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="89ba441fdcab5f634d99c4d3e225d33c">
+            <td><a href="https://himalayas.app/companies/lineleap/jobs/customer-experience-representative-4292021158" target="_blank">Customer Experience Representative</a></td>
+            <td>LineLeap</td>
+            <td>United States</td>
+            <td>$50,000 - $60,000</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Customer-Experience, Customer-Support, Operations, Sales-Operations, Remote-Operations</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="84d6d559f6eb02bd3079d5e57285cc16">
+            <td><a href="https://himalayas.app/companies/luupli-ltd/jobs/director-of-brand-communications-equity-only-2968937433" target="_blank">Director of Brand & Communications (Equity Only)</a></td>
+            <td>Luupli Ltd</td>
+            <td>United Kingdom</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Public-Relations, Brand-Management, Head-of-Communications, Director-Of-Communications, Communication</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="5b1cd66c51b71da70e19dfdcad85b717">
+            <td><a href="https://himalayas.app/companies/parsons-corporation/jobs/senior-recruiting-specialist" target="_blank">Senior Recruiting Specialist</a></td>
+            <td>Parsons Corporation</td>
+            <td>United States</td>
+            <td>$74,800 - $130,900</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Recruiting, Technical-Recruiting, Talent-Acquisition, HR-Consulting, US-Infrastructure-Recruiting</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+</tbody>
+</table>
+
+<div class="linkedin-section">
+<h2>Search LinkedIn Directly</h2>
+<p style="color:#86868b;font-size:0.85rem;margin-bottom:0.8rem;">Click to open pre-filtered LinkedIn searches (requires login):</p>
+<ul>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=project+management+remote&f_WT=2&sortBy=DD" target="_blank">project management remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=compliance+officer+remote&f_WT=2&sortBy=DD" target="_blank">compliance officer remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=regulatory+compliance+remote&f_WT=2&sortBy=DD" target="_blank">regulatory compliance remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=design+remote&f_WT=2&sortBy=DD" target="_blank">design remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=instructional+designer+remote&f_WT=2&sortBy=DD" target="_blank">instructional designer remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=curriculum+designer+remote&f_WT=2&sortBy=DD" target="_blank">curriculum designer remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=PMO+remote&f_WT=2&sortBy=DD" target="_blank">PMO remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=content+designer+remote&f_WT=2&sortBy=DD" target="_blank">content designer remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=education+remote&f_WT=2&sortBy=DD" target="_blank">education remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=chemical+engineering+remote&f_WT=2&sortBy=DD" target="_blank">chemical engineering remote</a></li>
+
+</ul>
+</div>
+
+<script>
+const STORAGE_KEY = 'jobtracker_dismissed';
+
+function getDismissed() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+  catch { return {}; }
+}
+
+function saveDismissed(d) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+}
+
+function dismissJob(btn) {
+  const row = btn.closest('tr');
+  const jid = row.dataset.jid;
+  const dismissed = getDismissed();
+  if (dismissed[jid]) {
+    delete dismissed[jid];
+    row.classList.remove('dismissed');
+    btn.textContent = 'Reviewed';
+  } else {
+    dismissed[jid] = new Date().toISOString();
+    row.classList.add('dismissed');
+    btn.textContent = 'Undo';
+  }
+  saveDismissed(dismissed);
+  updateUI();
+}
+
+let showingDismissed = false;
+
+function toggleDismissed() {
+  showingDismissed = !showingDismissed;
+  document.getElementById('toggleDismissed').textContent =
+    showingDismissed ? 'Hide reviewed' : 'Show reviewed';
+  updateUI();
+}
+
+function updateUI() {
+  const dismissed = getDismissed();
+  const rows = document.querySelectorAll('tr[data-jid]');
+  let dismissedCount = 0;
+  rows.forEach(row => {
+    const jid = row.dataset.jid;
+    if (dismissed[jid]) {
+      row.classList.add('dismissed');
+      row.querySelector('.dismiss-btn').textContent = 'Undo';
+      dismissedCount++;
+      row.style.display = showingDismissed ? '' : 'none';
+    } else {
+      row.classList.remove('dismissed');
+      row.querySelector('.dismiss-btn').textContent = 'Reviewed';
+      row.style.display = '';
+    }
+  });
+  const visible = rows.length - dismissedCount;
+  document.getElementById('dismissedCount').textContent =
+    dismissedCount > 0 ? dismissedCount + ' reviewed, ' + visible + ' remaining' : '';
+}
+
+// On load: hide previously dismissed jobs
+updateUI();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Report — 2026-03-28</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+         background: #f5f5f7; color: #1d1d1f; padding: 2rem; }
+  h1 { font-size: 1.8rem; margin-bottom: 0.3rem; }
+  .subtitle { color: #86868b; margin-bottom: 2rem; }
+  .stats { display: flex; gap: 1.5rem; margin-bottom: 2rem; }
+  .stat { background: white; border-radius: 12px; padding: 1rem 1.5rem;
+           box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .stat-num { font-size: 1.6rem; font-weight: 700; color: #0071e3; }
+  .stat-label { font-size: 0.85rem; color: #86868b; }
+  table { width: 100%; border-collapse: collapse; background: white;
+           border-radius: 12px; overflow: hidden;
+           box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  th { background: #0071e3; color: white; text-align: left;
+       padding: 0.8rem 1rem; font-weight: 600; font-size: 0.85rem; }
+  td { padding: 0.75rem 1rem; border-bottom: 1px solid #f0f0f0;
+       font-size: 0.9rem; vertical-align: top; }
+  tr:hover { background: #f5f8ff; }
+  a { color: #0071e3; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .source-badge { background: #e8f0fe; color: #0071e3; padding: 2px 8px;
+                   border-radius: 6px; font-size: 0.8rem; font-weight: 500; }
+  .tags { font-size: 0.8rem; color: #86868b; max-width: 180px; }
+  .dismiss-btn { background: #f0f0f0; border: 1px solid #d0d0d0; color: #666;
+                  padding: 4px 12px; border-radius: 6px; font-size: 0.8rem;
+                  cursor: pointer; white-space: nowrap; }
+  .dismiss-btn:hover { background: #e0e0e0; }
+  tr.dismissed { opacity: 0.35; }
+  tr.dismissed .dismiss-btn { background: #e8f5e9; color: #388e3c; border-color: #a5d6a7; }
+  .controls { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.2rem; }
+  .toggle-btn { background: white; border: 1px solid #d0d0d0; padding: 6px 16px;
+                 border-radius: 8px; font-size: 0.85rem; cursor: pointer; }
+  .toggle-btn:hover { background: #f5f5f5; }
+  .dismissed-count { font-size: 0.85rem; color: #86868b; }
+  .linkedin-section { margin-top: 2rem; background: white; border-radius: 12px;
+                       padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .linkedin-section h2 { font-size: 1.2rem; margin-bottom: 1rem; }
+  .linkedin-section ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .linkedin-section li a { display: inline-block; background: #0a66c2; color: white;
+                            padding: 6px 14px; border-radius: 8px; font-size: 0.85rem; }
+  .linkedin-section li a:hover { background: #004182; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>Daily Remote Job Report</h1>
+<p class="subtitle">2026-03-28 &middot; Tailored for Ashleigh</p>
+
+<div class="controls">
+  <button class="toggle-btn" id="toggleDismissed" onclick="toggleDismissed()">Show reviewed</button>
+  <span class="dismissed-count" id="dismissedCount"></span>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">38</div><div class="stat-label">Jobs found</div></div>
+  <div class="stat"><div class="stat-num">2</div><div class="stat-label">Sources</div></div>
+  <div class="stat"><div class="stat-num">6</div><div class="stat-label">With salary info</div></div>
+</div>
+
+<table>
+<thead>
+<tr><th>Title</th><th>Company</th><th>Location</th><th>Salary</th><th>Source</th><th>Tags</th><th></th></tr>
+</thead>
+<tbody>
+
+        <tr data-jid="6beda2332af5379a420487f8bf209759">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/sendcloud/carrier-partnerships-manager-dach-munich-306463" target="_blank">Carrier Partnerships Manager - DACH</a></td>
+            <td>Sendcloud</td>
+            <td>Munich, Bavaria, Germany</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">—</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="aecfbe4cf982aec4112406ab33ba9d6e">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/sumup/regional-people-ops-payroll-lead-northern-europe-berlin-481081" target="_blank">Regional People Ops & Payroll Lead - Northern Europe</a></td>
+            <td>SumUp</td>
+            <td>Berlin, Berlin, Germany</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">—</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="2fb5f72e0dd04bb838c42b9bc120c567">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/cirql-one-gmbh/backend-engineer-heidelberg-412562" target="_blank">Backend Engineer</a></td>
+            <td>Cirql One GmbH</td>
+            <td>Heidelberg</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Software Development</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="1fb4f15800dadd0d96d2baead4bda43a">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/ordio-gmbh/ai-product-manager-german-speaking-cologne-380078" target="_blank">AI Product Manager (German Speaking) (m/f/d)</a></td>
+            <td>Ordio GmbH</td>
+            <td>Cologne</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Product Management</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="880c34d3c29a7c36580d4d29c2032add">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/maia/devops-platform-engineering-lead-leipzig-394894" target="_blank">DevOps / Platform Engineering Lead (f/m/x)</a></td>
+            <td>MAIA</td>
+            <td>Leipzig</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Remote, IT</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="04b301bd62c97531eca01bec10d5fe03">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/privatize/product-manager-frankfurt-am-main-464659" target="_blank">Product Manager</a></td>
+            <td>Privatize</td>
+            <td>Frankfurt am Main</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">IT</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="d46621a92b8813ae0de6c5e67e81172d">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/kenjo/implementation-manager-berlin-459186" target="_blank">Implementation Manager (f/m/d*)</a></td>
+            <td>KENJO</td>
+            <td>Berlin</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Customer Service</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="c1517bba25481e639d0844762b0f8341">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/foodcheck-bytes-pixels-gmbh/performance-marketing-manager-teilzeit-munich-450349" target="_blank">Performance Marketing Manager (m/w/d) - Teilzeit</a></td>
+            <td>FoodCheck (Bytes & Pixels GmbH)</td>
+            <td>Munich</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Remote, Marketing Manager</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="0412767c7cd779c65654a86b52ec9e0a">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/pluz-technologies-gmbh/ai-fellowship-freelance-project-based-munich-250769" target="_blank">AI Fellowship (Freelance / Project-based)</a></td>
+            <td>Pluz Technologies GmbH</td>
+            <td>Munich</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Remote, IT</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="63b6efa96a33e43821de1ae927807e40">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/flix/product-owner-flixtrain-tech-stream-berlin-485105" target="_blank">Product Owner (m/f/d) -  FlixTrain Tech Stream</a></td>
+            <td>Flix</td>
+            <td>Berlin, Berlin, Germany</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">—</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="c2ce4b994b209054e978ec8d00791d1a">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/flix/senior-product-owner-flixtrain-tech-stream-berlin-192110" target="_blank">Senior Product Owner (m/f/d) -  FlixTrain Tech Stream</a></td>
+            <td>Flix</td>
+            <td>Berlin, Berlin, Germany</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">—</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="67949df0f57d5bafba0099c754d57e31">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/richter-fleischwaren-gmbhcokg/testerin-oederan-411645" target="_blank">Tester:in</a></td>
+            <td>Richter Fleischwaren Gmbh&Co.KG</td>
+            <td>Oederan</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Quality Assurance, Inspection</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="11df4ae217d00474c94b9da871179c57">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/qdrant/cloud-infrastructure-cost-analyst-finops-berlin-95270" target="_blank">Cloud Infrastructure Cost Analyst (FinOps)</a></td>
+            <td>Qdrant</td>
+            <td>Berlin</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Remote, Finance</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="d258333869611162d432fe6a58841a86">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/bikeleasing-service-gmbh-co-kg/sponsoring-partnerships-manager-gn-parental-leave-cover-24-months-with-option-to-extend-berlin-330198" target="_blank">Sponsoring Manager (gn) – Parental Leave Cover (24 months with option to extend)</a></td>
+            <td>Bikeleasing-Service GmbH & Co. KG</td>
+            <td>Berlin</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Remote, Marketing and Communication</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="8d628847d3eb01883658e6dbc7d10da0">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/kaufland-e-commerce/senior-sea-manager-all-genders-shopping-apps-cologne-179554" target="_blank">Senior SEA Manager (all genders) Shopping & Apps</a></td>
+            <td>Kaufland e-commerce</td>
+            <td>Cologne</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Remote, Marketing and Communication</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="765bb59976961aa378455980478103eb">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/honda-bank-gmbh/head-of-sales-frankfurt-am-main-194386" target="_blank">Head of Sales (w/m/d)</a></td>
+            <td>Honda Bank GmbH</td>
+            <td>Frankfurt am Main</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Management, Team Leader</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="bb244bda31b7c3389f8c3f2a3a7d0c66">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/brainershub-gmbh/freelance-wordpress-developer-hamburg-143146" target="_blank">Freelance Wordpress Developer</a></td>
+            <td>BrainersHub GmbH</td>
+            <td>Hamburg</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Remote, IT</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="53d2fd6a8f04fdaed63f2c8dac57acf7">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/quantum-systems-gmbh/senior-integration-engineer-n3xt-interceptor-cuas-gilching-250344" target="_blank">Senior Integration Engineer N3XT Interceptor C‑UAS (m/f/d)</a></td>
+            <td>Quantum- Systems GmbH</td>
+            <td>Gilching</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Engineering, bachelor's degree</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="bb192741dec99538cb93003ad82d7887">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/quantum-systems-gmbh/senior-systems-engineer-n3xt-interceptor-cuas-gilching-270655" target="_blank">Senior Systems Engineer N3XT Interceptor C‑UAS (m/f/d)</a></td>
+            <td>Quantum- Systems GmbH</td>
+            <td>Gilching</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Engineering, bachelor's degree</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="36cfb75be943e8c008a375bbece7f06d">
+            <td><a href="https://www.arbeitnow.com/jobs/companies/quantum-systems-gmbh/senior-vv-engineer-n3xt-interceptor-cuas-gilching-39035" target="_blank">Senior V&V Engineer N3XT Interceptor C‑UAS (m/f/d)</a></td>
+            <td>Quantum- Systems GmbH</td>
+            <td>Gilching</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Arbeitnow</span></td>
+            <td class="tags">Engineering, bachelor's degree</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="d7549de13c6be09d833524d860b343d9">
+            <td><a href="https://himalayas.app/companies/mercier-consultancy-group/jobs/dutch-speaking-customer-agent-for-eneco-work-fully-remote-all-over-greece" target="_blank">Dutch Speaking Customer Agent For Eneco - Work Fully Remote All Over Greece</a></td>
+            <td>Mercier Consultancy Group</td>
+            <td>Greece</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Dutch-Speaking-Customer-Service-Representative, Dutch-Speaking-Customer-Support-Representative, Remote-Dutch-Customer-Support, Customer-Support, Customer-Service</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="9597db03deac479a0e06b52e9c744352">
+            <td><a href="https://himalayas.app/companies/ibmc/jobs/sales-representative" target="_blank">Sales Representative</a></td>
+            <td>IBMC</td>
+            <td>Indonesia</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Sales-Representative, Retail-Sales-Representative, Associate-Sales-Representative, Outside-Sales-Representative, Salesperson</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="cc1191914dbbcad42f4b576543bda92a">
+            <td><a href="https://himalayas.app/companies/pavago/jobs/business-operations-coordinator-4309146996" target="_blank">Business Operations Coordinator</a></td>
+            <td>Pavago</td>
+            <td>Mexico</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Business-Operations-Associate, Business-Coordinator, Operations-Coordinator</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="3214a85dde39526598744984b40a1b9a">
+            <td><a href="https://himalayas.app/companies/pavago/jobs/contracts-administrator-1394486701" target="_blank">Contracts Administrator</a></td>
+            <td>Pavago</td>
+            <td>South Africa, United States</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Contracts-Administrator, Junior-Contract-Administrator</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="3bfdf0ab116ff224e6032b1f7a33ed59">
+            <td><a href="https://himalayas.app/companies/tailorcare/jobs/director-design" target="_blank">Director, Design</a></td>
+            <td>TailorCare</td>
+            <td>Australia, Canada, China, France, Germany, India, United Kingdom, United States</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Director-of-Design, Product-&-Design, UX-Design, Design-Management, Healthcare-Design</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="567dc2c9ffd71c8613e03a2844763487">
+            <td><a href="https://himalayas.app/companies/pavago/jobs/community-manager-6283675703" target="_blank">Community Manager</a></td>
+            <td>Pavago</td>
+            <td>Costa Rica</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Community-Management-Jobs, Community-Manager, Community-Engagement-Manager, Remote-Community-Manager, Community-Services-Manager</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="c784520c2f9bd47827f05f2f9cc30123">
+            <td><a href="https://himalayas.app/companies/ameresco/jobs/building-performance-analyst" target="_blank">Building Performance Analyst</a></td>
+            <td>Ameresco</td>
+            <td>United States</td>
+            <td>$87,400 - $107,150</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Building-Performance, Energy-Analysis, Facilities-Management, Data-Analysis, Construction-Management</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="bac5b1b1c1735328ec9217b7fc5653fc">
+            <td><a href="https://himalayas.app/companies/lokal-app/jobs/associate-content-operations-malayalam" target="_blank">Associate Content Operations ( Malayalam )</a></td>
+            <td>Lokal App</td>
+            <td>India</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Junior-Malayalam-AI-Data-Annotator, Content-Marketing-Associate, Content-Creator</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="57d6489f54c388c6c6e162403c953e8b">
+            <td><a href="https://himalayas.app/companies/turnitin-llc/jobs/senior-account-executive-japan-remote" target="_blank">Senior Account Executive (Japan Remote)</a></td>
+            <td>Turnitin, LLC</td>
+            <td>Japan</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Remote-Account-Executive, Senior-Account-Executive, Senior-Enterprise-Account-Executive, Account-Executive, Sales</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="c10773861ffdf3266278df11b6abf5e5">
+            <td><a href="https://himalayas.app/companies/continental-careers/jobs/_-nasr_chongqing" target="_blank">大客户销售代表_重庆 NASR_Chongqing</a></td>
+            <td>Continental</td>
+            <td>China</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Sales-&-Business-Development-Jobs, Sales-Business-Development-Representative, Sales-Business-Development-Executive, Sales-Executive---Business-Development</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="22cab5abdd54cbb1f3f7a0f02c8c7b67">
+            <td><a href="https://himalayas.app/companies/scorpion/jobs/account-manager-enterprise-4916677019" target="_blank">Account Manager, Enterprise</a></td>
+            <td>Scorpion</td>
+            <td>United States</td>
+            <td>$60,000 - $80,000</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Account-Management, Enterprise-Account-Management, Digital-Marketing, Client-Success, Marketing-Strategy</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="7f68408e38622bbd0e0293852cecebfb">
+            <td><a href="https://himalayas.app/companies/first-american/jobs/california-sr-commercial-title-examiner-remote-opportunity" target="_blank">California Sr. Commercial Title Examiner (Remote Opportunity)</a></td>
+            <td>First American</td>
+            <td>United States</td>
+            <td>$62,691.2 - $83,574.4</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Title-Examiner, Title-Insurance, Real-Estate, Commercial-Real-Estate, Escrow</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="0d93930cc89bfbd9e34af18074be0209">
+            <td><a href="https://himalayas.app/companies/abbvie/jobs/sr-medical-infocomm-rep-medical-aesth-6887587688" target="_blank">Sr Medical Infocomm Rep - Medical Aesth</a></td>
+            <td>AbbVie</td>
+            <td>China</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Senior-Medical-Sales-Representative, Medical-Sales-Jobs, Senior-Medical-Device-Sales-Representative, Senior-Healthcare-Technology-Sales-Representative, Senior-Medical-Sales-Executive</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="2efba838fb3bcf34722f8f35b7ffb9bf">
+            <td><a href="https://himalayas.app/companies/appfollow/jobs/customer-renewals-manager" target="_blank">Customer Renewals Manager</a></td>
+            <td>AppFollow</td>
+            <td>Mexico</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Customer-Success, Account-Management, Customer-Retention, Renewals-Management, SaaS-Sales</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="4376f30161c2005d787a44c3edb91875">
+            <td><a href="https://himalayas.app/companies/webflow/jobs/staff-software-engineer-developer-productivity" target="_blank">Staff Software Engineer, Developer Productivity</a></td>
+            <td>Webflow</td>
+            <td>United States</td>
+            <td>$187,000 - $289,000</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">DevOps, Software-Engineering, Platform-Engineering, Developer-Tools, Site-Reliability-Engineering</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="0b21eec55bade7026ff5448f6262e865">
+            <td><a href="https://himalayas.app/companies/1021-creative/jobs/research-specialist-content-enrichment-tamil" target="_blank">Research Specialist, Content Enrichment - Tamil</a></td>
+            <td>1021 Creative</td>
+            <td>India</td>
+            <td>$882,000 - $882,000</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Entry-Level-Content-Enrichment-Specialist, Research-Content-Writer</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="d0c634f7f776f75dfe4dc71b8bf654a3">
+            <td><a href="https://himalayas.app/companies/autoscale-ventures/jobs/senior-software-engineer-canada-1119256980" target="_blank">Senior Software Engineer, Canada</a></td>
+            <td>AutoScale Ventures</td>
+            <td>Canada</td>
+            <td>$150,000 - $150,000</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">Senior-Software-Engineer, Backend-Engineer, Software-Architecture, Systems-Engineering, Remote-Engineering</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+        <tr data-jid="6d59b625eaf24730ddcbeb3a1f24e7bd">
+            <td><a href="https://himalayas.app/companies/pragmatike/jobs/ai-engineer-tech-lead" target="_blank">AI Engineer Tech Lead</a></td>
+            <td>Pragmatike</td>
+            <td>United States</td>
+            <td>Not listed</td>
+            <td><span class="source-badge">Himalayas</span></td>
+            <td class="tags">AI-Engineer, Tech-Lead, Machine-Learning-Engineer, Backend-Engineer, Founding-Engineer</td>
+            <td><button class="dismiss-btn" onclick="dismissJob(this)">Reviewed</button></td>
+        </tr>
+</tbody>
+</table>
+
+<div class="linkedin-section">
+<h2>Search LinkedIn Directly</h2>
+<p style="color:#86868b;font-size:0.85rem;margin-bottom:0.8rem;">Click to open pre-filtered LinkedIn searches (requires login):</p>
+<ul>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=project+management+remote&f_WT=2&sortBy=DD" target="_blank">project management remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=compliance+officer+remote&f_WT=2&sortBy=DD" target="_blank">compliance officer remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=regulatory+compliance+remote&f_WT=2&sortBy=DD" target="_blank">regulatory compliance remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=design+remote&f_WT=2&sortBy=DD" target="_blank">design remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=instructional+designer+remote&f_WT=2&sortBy=DD" target="_blank">instructional designer remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=curriculum+designer+remote&f_WT=2&sortBy=DD" target="_blank">curriculum designer remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=PMO+remote&f_WT=2&sortBy=DD" target="_blank">PMO remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=content+designer+remote&f_WT=2&sortBy=DD" target="_blank">content designer remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=education+remote&f_WT=2&sortBy=DD" target="_blank">education remote</a></li>
+<li><a href="https://www.linkedin.com/jobs/search/?keywords=chemical+engineering+remote&f_WT=2&sortBy=DD" target="_blank">chemical engineering remote</a></li>
+
+</ul>
+</div>
+
+<script>
+const STORAGE_KEY = 'jobtracker_dismissed';
+
+function getDismissed() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+  catch { return {}; }
+}
+
+function saveDismissed(d) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(d));
+}
+
+function dismissJob(btn) {
+  const row = btn.closest('tr');
+  const jid = row.dataset.jid;
+  const dismissed = getDismissed();
+  if (dismissed[jid]) {
+    delete dismissed[jid];
+    row.classList.remove('dismissed');
+    btn.textContent = 'Reviewed';
+  } else {
+    dismissed[jid] = new Date().toISOString();
+    row.classList.add('dismissed');
+    btn.textContent = 'Undo';
+  }
+  saveDismissed(dismissed);
+  updateUI();
+}
+
+let showingDismissed = false;
+
+function toggleDismissed() {
+  showingDismissed = !showingDismissed;
+  document.getElementById('toggleDismissed').textContent =
+    showingDismissed ? 'Hide reviewed' : 'Show reviewed';
+  updateUI();
+}
+
+function updateUI() {
+  const dismissed = getDismissed();
+  const rows = document.querySelectorAll('tr[data-jid]');
+  let dismissedCount = 0;
+  rows.forEach(row => {
+    const jid = row.dataset.jid;
+    if (dismissed[jid]) {
+      row.classList.add('dismissed');
+      row.querySelector('.dismiss-btn').textContent = 'Undo';
+      dismissedCount++;
+      row.style.display = showingDismissed ? '' : 'none';
+    } else {
+      row.classList.remove('dismissed');
+      row.querySelector('.dismiss-btn').textContent = 'Reviewed';
+      row.style.display = '';
+    }
+  });
+  const visible = rows.length - dismissedCount;
+  document.getElementById('dismissedCount').textContent =
+    dismissedCount > 0 ? dismissedCount + ' reviewed, ' + visible + ' remaining' : '';
+}
+
+// On load: hide previously dismissed jobs
+updateUI();
+</script>
+
+</body>
+</html>

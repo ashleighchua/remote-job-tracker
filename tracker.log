@@ -1,0 +1,71 @@
+/Users/ashleighchua/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+🔍 Job Tracker — 2026-03-24 09:04
+==================================================
+Fetching from Remotive...
+Fetching from Arbeitnow...
+Fetching from Himalayas...
+
+Raw results: 1200 jobs
+After filtering: 35 jobs
+New jobs: 35
+
+✅ Report saved: /Users/ashleighchua/projects/job-tracker/reports/jobs_2026-03-24.html
+   Open it: open '/Users/ashleighchua/projects/job-tracker/reports/jobs_2026-03-24.html'
+/Users/ashleighchua/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+🔍 Job Tracker — 2026-03-25 09:29
+==================================================
+Fetching from Remotive...
+Fetching from Arbeitnow...
+Fetching from Himalayas...
+  [Himalayas] Error for 'content designer remote': HTTPSConnectionPool(host='himalayas.app', port=443): Read timed out.
+
+Raw results: 1180 jobs
+After filtering: 46 jobs
+New jobs: 46
+
+✅ Report saved: /Users/ashleighchua/projects/job-tracker/reports/jobs_2026-03-25.html
+   Open it: open '/Users/ashleighchua/projects/job-tracker/reports/jobs_2026-03-25.html'
+/Users/ashleighchua/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+🔍 Job Tracker — 2026-03-26 09:00
+==================================================
+Fetching from Remotive...
+Fetching from Arbeitnow...
+Fetching from Himalayas...
+
+Raw results: 1200 jobs
+After filtering: 37 jobs
+New jobs: 35
+
+✅ Report saved: /Users/ashleighchua/projects/job-tracker/reports/jobs_2026-03-26.html
+   Open it: open '/Users/ashleighchua/projects/job-tracker/reports/jobs_2026-03-26.html'
+/Users/ashleighchua/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+🔍 Job Tracker — 2026-03-27 09:11
+==================================================
+Fetching from Remotive...
+Fetching from Arbeitnow...
+Fetching from Himalayas...
+
+Raw results: 1200 jobs
+After filtering: 28 jobs
+New jobs: 25
+
+✅ Report saved: /Users/ashleighchua/projects/job-tracker/reports/jobs_2026-03-27.html
+   Open it: open '/Users/ashleighchua/projects/job-tracker/reports/jobs_2026-03-27.html'
+/Users/ashleighchua/Library/Python/3.9/lib/python/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+🔍 Job Tracker — 2026-03-28 09:01
+==================================================
+Fetching from Remotive...
+Fetching from Arbeitnow...
+Fetching from Himalayas...
+
+Raw results: 1200 jobs
+After filtering: 40 jobs
+New jobs: 38
+
+✅ Report saved: /Users/ashleighchua/projects/job-tracker/reports/jobs_2026-03-28.html
+   Open it: open '/Users/ashleighchua/projects/job-tracker/reports/jobs_2026-03-28.html'

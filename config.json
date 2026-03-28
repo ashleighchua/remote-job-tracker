@@ -1,0 +1,22 @@
+{
+  "search_queries": [
+    "project management remote",
+    "compliance officer remote",
+    "regulatory compliance remote",
+    "design remote",
+    "instructional designer remote",
+    "curriculum designer remote",
+    "PMO remote",
+    "content designer remote",
+    "education remote",
+    "chemical engineering remote"
+  ],
+  "preferred_timezone": "Asia",
+  "exclude_keywords": [
+    "unpaid",
+    "volunteer",
+    "intern"
+  ],
+  "min_salary_usd": 50000,
+  "output_dir": "/Users/ashleighchua/projects/job-tracker/reports"
+}
