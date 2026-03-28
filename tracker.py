@@ -14,6 +14,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote_plus
 
+import argparse
 import requests
 
 SCRIPT_DIR = Path(__file__).parent
@@ -619,14 +620,39 @@ def generate_ski_report(seek_links, indeed_links, resort_pages, output_dir):
 # ---------------------------------------------------------------------------
 
 def main():
-    print(f"🔍 Job Tracker — {datetime.now().strftime('%Y-%m-%d %H:%M')}")
+    parser = argparse.ArgumentParser(description="Job Tracker")
+    parser.add_argument(
+        "--profile",
+        choices=["remote", "ski"],
+        default="remote",
+        help="Which job profile to run (default: remote)",
+    )
+    args = parser.parse_args()
+
+    print(f"🔍 Job Tracker — {datetime.now().strftime('%Y-%m-%d %H:%M')} [{args.profile} profile]")
     print("=" * 50)
 
     config = load_config()
+
+    if args.profile == "ski":
+        ski = config.get("ski_profile", {})
+        queries = ski["search_queries"]
+        locations = ski["locations"]
+        resort_pages = ski["resort_career_pages"]
+        output_dir = ski.get("output_dir", str(SCRIPT_DIR / "reports" / "ski"))
+
+        seek_links = generate_seek_links(queries, locations)
+        indeed_links = generate_indeed_links(queries, locations)
+
+        filepath = generate_ski_report(seek_links, indeed_links, resort_pages, output_dir)
+        print(f"\n✅ Ski report saved: {filepath}")
+        print(f"   Open it: open '{filepath}'")
+        return
+
+    # --- existing remote flow (unchanged) ---
     queries = config["search_queries"]
     seen = load_seen_jobs()
 
-    # Fetch from all sources
     all_jobs = []
 
     print("Fetching from Remotive...")
@@ -640,12 +666,10 @@ def main():
 
     print(f"\nRaw results: {len(all_jobs)} jobs")
 
-    # Filter and deduplicate
     all_jobs = filter_jobs(all_jobs, config)
     all_jobs = deduplicate(all_jobs)
     print(f"After filtering: {len(all_jobs)} jobs")
 
-    # Mark new vs seen
     new_jobs = []
     for j in all_jobs:
         jid = job_id(j)
@@ -655,15 +679,12 @@ def main():
 
     print(f"New jobs: {len(new_jobs)}")
 
-    # Clean old seen entries (older than 30 days)
     cutoff = (datetime.now() - timedelta(days=30)).isoformat()
     seen = {k: v for k, v in seen.items() if v > cutoff}
     save_seen_jobs(seen)
 
-    # Generate LinkedIn links
     linkedin_links = generate_linkedin_links(queries)
 
-    # Generate report (show new jobs, but if first run show all)
     report_jobs = new_jobs if new_jobs else all_jobs
     output_dir = config.get("output_dir", str(SCRIPT_DIR / "reports"))
     filepath = generate_html_report(report_jobs, linkedin_links, output_dir)
