@@ -1,0 +1,35 @@
+{
+  "search_queries": [
+    "project management remote",
+    "compliance officer remote",
+    "instructional designer remote",
+    "education remote"
+  ],
+  "preferred_timezone": "Asia",
+  "exclude_keywords": [
+    "unpaid",
+    "volunteer",
+    "intern"
+  ],
+  "min_salary_usd": 50000,
+  "output_dir": "./reports",
+  "ski_profile": {
+    "search_queries": [
+      "ski resort staff",
+      "lift operator",
+      "snow sports instructor",
+      "resort activities coordinator"
+    ],
+    "locations": ["Mount Buller", "Falls Creek", "Mount Hotham"],
+    "exclude_keywords": ["housekeeping", "cleaner", "cleaning"],
+    "flag_keywords": [
+      "food handling",
+      "food safety certificate",
+      "RSA"
+    ],
+    "resort_career_pages": [
+      {"name": "Mt Buller", "url": "https://www.mtbuller.com.au/Winter/about/employment"}
+    ],
+    "output_dir": "./reports/ski"
+  }
+}

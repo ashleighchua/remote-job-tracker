@@ -151,12 +151,11 @@ def generate_seek_links(queries, locations):
     links = []
     for q in queries:
         for loc in locations:
-            query_slug = q.lower().replace(" ", "-")
-            loc_slug = loc.lower().replace(" ", "-")
             url = (
-                f"https://www.seek.com.au/{query_slug}-jobs"
-                f"/in-{loc_slug}"
-                f"?dateRange=30&sortMode=ListedDate"
+                f"https://www.seek.com.au/jobs"
+                f"?q={quote_plus(q)}"
+                f"&where={quote_plus(loc)}"
+                f"&daterange=30&sortmode=ListedDate"
             )
             links.append({"query": q, "location": loc, "url": url})
     return links
