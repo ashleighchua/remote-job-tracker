@@ -15,7 +15,7 @@ A daily job scraper that pulls remote listings from multiple free sources and ge
 ## Setup
 
 ```bash
-pip install -r requirements.txt
+pip3 install -r requirements.txt
 cp config.example.json config.json
 ```
 
@@ -24,7 +24,7 @@ Edit `config.json` with your own search queries, filters, and output path.
 ## Usage
 
 ```bash
-python tracker.py
+python3 tracker.py
 ```
 
 Opens the HTML report automatically. Run it daily (or set up a cron job) to get fresh listings.
