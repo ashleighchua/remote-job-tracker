@@ -18,7 +18,7 @@
     "intern"
   ],
   "min_salary_usd": 50000,
-  "output_dir": "/Users/ashleighchua/projects/job-tracker/reports",
+  "output_dir": "./reports",
   "ski_profile": {
     "search_queries": [
       "ski resort staff",
